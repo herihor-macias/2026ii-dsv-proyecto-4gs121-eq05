@@ -59,6 +59,17 @@ async function cargarCatalogo() {
       throw new Error(`el servidor respondió ${respuesta.status}`);
     }
     const datos = await respuesta.json();
+
+    const infoActualizado = document.querySelector("#info-actualizado");
+    if (infoActualizado && datos.actualizado) {
+      const time = document.createElement("time");
+      time.dateTime = datos.actualizado;
+      time.textContent = new Date(`${datos.actualizado}T12:00`).toLocaleDateString("es-PA", {
+        day: "numeric", month: "short", year: "numeric",
+      });
+      infoActualizado.replaceChildren("Catálogo actualizado al ", time);
+    }
+
     const filas = datos.libros.map((libro, i) => crearFilaLibro(libro, i + 1));
     cuerpoCatalogo.replaceChildren(...filas);
     estadoCatalogo.textContent = "";        // todo bien: el estado se oculta solo

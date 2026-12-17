@@ -110,8 +110,13 @@ cuerpoPrestamos.addEventListener("click", (evento) => {
   prestamo.renovaciones += 1;
   prestamo.devolver = sumarDias(prestamo.devolver, DIAS_POR_RENOVACION);
   pintarPrestamos();
+
+  const fechaLegible = new Date(`${prestamo.devolver}T12:00`).toLocaleDateString("es-PA", {
+    day: "numeric", month: "short", year: "numeric",
+  });
+
   avisoRenovacion.textContent =
-    `Renovaste «${prestamo.titulo}». Nueva fecha de devolución: ${prestamo.devolver}.`;
+    `Renovaste «${prestamo.titulo}». Nueva fecha de devolución: ${fechaLegible}.`;
 });
 
 // TODO C5 cargarPrestamos(): fetch y estados, igual que el catálogo.
